@@ -1,0 +1,297 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA | Technology & Education</title>
+<style>
+:root {
+  --bg:#090909;
+  --panel:#141414;
+  --gold:#c9a45c;
+  --white:#f8f6f0;
+  --muted:#aaa49a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:Arial,sans-serif;
+  line-height:1.6;
+}
+button,a{cursor:pointer}
+header{
+  display:flex;justify-content:space-between;
+  align-items:center;padding:20px 7%;
+  border-bottom:1px solid #29251e;
+  position:sticky;top:0;background:#090909f5;
+  z-index:10;flex-wrap:wrap;gap:15px;
+}
+.logo{font-size:25px;font-weight:800;letter-spacing:4px}
+.logo span{color:var(--gold)}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:#ddd;text-decoration:none;font-size:13px}
+nav a:hover{color:var(--gold)}
+.btn{
+  background:var(--gold);color:#090909;
+  border:0;padding:12px 21px;font-weight:bold;
+  border-radius:4px;
+}
+.btn:hover{opacity:.85}
+.hero{
+  min-height:540px;display:flex;
+  flex-direction:column;justify-content:center;
+  padding:90px 9%;
+  background:radial-gradient(ellipse at 80% 40%,#49371955,transparent 55%);
+}
+.eyebrow{color:var(--gold);letter-spacing:4px;font-size:12px}
+h1{font-size:clamp(42px,7vw,76px);line-height:1.12;margin:22px 0}
+h1 span,.gold{color:var(--gold)}
+.hero p{max-width:580px;color:var(--muted);margin-bottom:28px}
+.actions{display:flex;gap:14px;flex-wrap:wrap}
+.outline{
+  background:transparent;color:var(--gold);
+  border:1px solid var(--gold);padding:12px 21px;
+}
+section{padding:75px 8%}
+.section-head{text-align:center;margin-bottom:40px}
+.section-head h2{font-size:34px;margin-bottom:8px}
+.section-head p{color:var(--muted)}
+.grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:20px;
+}
+.card{
+  background:var(--panel);padding:27px;
+  border:1px solid #29251e;border-radius:9px;
+  transition:.25s;
+}
+.card:hover{transform:translateY(-5px);border-color:var(--gold)}
+.card .symbol{font-size:28px;color:var(--gold);margin-bottom:14px}
+.card h3{margin-bottom:10px}
+.card p{color:var(--muted);font-size:14px;margin-bottom:18px}
+.card button{background:none;color:var(--gold);border:0;font-weight:bold}
+.banner{
+  background:linear-gradient(120deg,#211b10,#111);
+  border:1px solid #594626;padding:50px;
+  border-radius:12px;text-align:center;
+}
+.banner h2{font-size:32px;margin-bottom:10px}
+footer{
+  padding:35px 8%;border-top:1px solid #29251e;
+  color:var(--muted);display:flex;
+  justify-content:space-between;gap:20px;flex-wrap:wrap;
+}
+.page{display:none;min-height:70vh}
+.page.active{display:block}
+.dashboard{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:15px;margin:25px 0;
+}
+.stat{background:var(--panel);padding:25px;border-radius:8px;border:1px solid #29251e}
+.stat strong{display:block;font-size:30px;color:var(--gold)}
+input,textarea,select{
+  width:100%;padding:13px;margin:8px 0 18px;
+  background:#1a1a1a;color:white;border:1px solid #444;
+  border-radius:5px;
+}
+label{color:var(--muted);font-size:13px}
+form{max-width:550px;margin:auto}
+.notice{color:var(--gold);font-size:13px;margin-top:12px}
+@media(max-width:600px){
+ header{padding:16px 5%}
+ nav{gap:12px}
+ section{padding:55px 6%}
+ .banner{padding:30px 18px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">NEX<span>ORA</span></div>
+  <nav>
+    <a onclick="showPage('home')">Home</a>
+    <a onclick="showPage('services')">Services</a>
+    <a onclick="showPage('academy')">Academy</a>
+    <a onclick="showPage('student')">Students</a>
+    <a onclick="showPage('admin')">Admin</a>
+  </nav>
+  <button class="btn" onclick="showPage('contact')">Get Started</button>
+</header>
+
+<main>
+
+<div id="home" class="page active">
+  <div class="hero">
+    <div class="eyebrow">TECHNOLOGY • EDUCATION • INNOVATION</div>
+    <h1>Build Your Future.<br><span>Think Beyond.</span></h1>
+    <p>NEXORA connects modern digital services with learning opportunities. Discover technology solutions, develop new skills and turn your ideas into reality.</p>
+    <div class="actions">
+      <button class="btn" onclick="showPage('services')">Explore Services</button>
+      <button class="outline" onclick="showPage('academy')">Explore Academy</button>
+    </div>
+  </div>
+
+  <section>
+    <div class="section-head">
+      <div class="eyebrow">WHAT WE DO</div>
+      <h2>One Platform. <span class="gold">More Possibilities.</span></h2>
+      <p>Everything you need to learn and grow digitally.</p>
+    </div>
+    <div class="grid">
+      <div class="card"><div class="symbol">◇</div><h3>Technology Services</h3><p>Professional websites, online stores and digital solutions.</p><button onclick="showPage('services')">Discover →</button></div>
+      <div class="card"><div class="symbol">✧</div><h3>Learning Academy</h3><p>Explore courses and develop valuable digital skills.</p><button onclick="showPage('academy')">Start Learning →</button></div>
+      <div class="card"><div class="symbol">◎</div><h3>Student Portal</h3><p>Access your learning dashboard and track your progress.</p><button onclick="showPage('student')">Open Portal →</button></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="banner">
+      <div class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</div>
+      <h2>Ready to make something extraordinary?</h2>
+      <p style="color:#aaa;margin-bottom:22px">Let's turn your ambition into action.</p>
+      <button class="btn" onclick="showPage('contact')">Contact NEXORA</button>
+    </div>
+  </section>
+</div>
+
+<div id="services" class="page">
+  <section>
+    <div class="section-head"><div class="eyebrow">OUR EXPERTISE</div><h2>Technology <span class="gold">Services</span></h2><p>Digital solutions for individuals and businesses.</p></div>
+    <div class="grid">
+      <div class="card"><div class="symbol">01</div><h3>Business Websites</h3><p>Modern websites that give businesses a professional online presence.</p><button onclick="serviceRequest('Business Website')">Request Service →</button></div>
+      <div class="card"><div class="symbol">02</div><h3>Online Stores</h3><p>Beautiful e-commerce experiences for selling products online.</p><button onclick="serviceRequest('Online Store')">Request Service →</button></div>
+      <div class="card"><div class="symbol">03</div><h3>Personal Portfolios</h3><p>Showcase your work, experience and achievements.</p><button onclick="serviceRequest('Personal Portfolio')">Request Service →</button></div>
+      <div class="card"><div class="symbol">04</div><h3>Website Redesign</h3><p>Give an existing website a fresh, modern appearance.</p><button onclick="serviceRequest('Website Redesign')">Request Service →</button></div>
+    </div>
+  </section>
+</div>
+
+<div id="academy" class="page">
+  <section>
+    <div class="section-head"><div class="eyebrow">LEARN SOMETHING NEW</div><h2>NEXORA <span class="gold">Academy</span></h2><p>Discover your next skill.</p></div>
+    <div class="grid">
+      <div class="card"><div class="symbol">⌘</div><h3>Web Development</h3><p>Learn the fundamentals of HTML, CSS and JavaScript.</p><button onclick="enroll('Web Development')">Enroll →</button></div>
+      <div class="card"><div class="symbol">✎</div><h3>Graphic Design</h3><p>Explore visual communication and creative design.</p><button onclick="enroll('Graphic Design')">Enroll →</button></div>
+      <div class="card"><div class="symbol">▣</div><h3>Digital Business</h3><p>Understand websites, online businesses and digital opportunities.</p><button onclick="enroll('Digital Business')">Enroll →</button></div>
+      <div class="card"><div class="symbol">◈</div><h3>Programming Basics</h3><p>Discover programming concepts and logical thinking.</p><button onclick="enroll('Programming Basics')">Enroll →</button></div>
+    </div>
+    <p class="notice" id="academyMessage"></p>
+  </section>
+</div>
+
+<div id="student" class="page">
+  <section>
+    <div class="section-head"><div class="eyebrow">YOUR LEARNING SPACE</div><h2>Student <span class="gold">Dashboard</span></h2></div>
+    <div class="card">
+      <h3>Welcome to your student portal</h3>
+      <p>Your locally saved course selections appear below.</p>
+      <div id="courseList">No courses enrolled yet.</div>
+      <button class="btn" onclick="showPage('academy')">Browse Courses</button>
+    </div>
+    <p class="notice">Demo dashboard: course selections are saved in this browser. Real student accounts will require a backend.</p>
+  </section>
+</div>
+
+<div id="admin" class="page">
+  <section>
+    <div class="section-head"><div class="eyebrow">PLATFORM OVERVIEW</div><h2>Admin <span class="gold">Dashboard</span></h2><p>Sample administrative overview.</p></div>
+    <div class="dashboard">
+      <div class="stat">Total Courses<strong>04</strong></div>
+      <div class="stat">Services<strong>04</strong></div>
+      <div class="stat">Platform Status<strong>Demo</strong></div>
+    </div>
+    <div class="card">
+      <h3>Recent service inquiries</h3>
+      <div id="inquiryList">No inquiries yet.</div>
+    </div>
+    <p class="notice">Demo admin dashboard. It is not protected by real administrator authentication yet.</p>
+  </section>
+</div>
+
+<div id="contact" class="page">
+  <section>
+    <div class="section-head"><div class="eyebrow">LET'S CONNECT</div><h2>Contact <span class="gold">NEXORA</span></h2><p>Tell us what you would like to create.</p></div>
+    <form id="contactForm">
+      <label>Your name</label><input id="name" required placeholder="Enter your name">
+      <label>Email address</label><input id="email" type="email" required placeholder="you@example.com">
+      <label>Service required</label>
+      <select id="service"><option>Business Website</option><option>Online Store</option><option>Personal Portfolio</option><option>Website Redesign</option><option>Other</option></select>
+      <label>Tell us about your project</label><textarea id="message" rows="5" required placeholder="Describe your idea..."></textarea>
+      <button class="btn" type="submit">Submit Inquiry</button>
+      <p class="notice" id="formMessage"></p>
+    </form>
+  </section>
+</div>
+
+</main>
+
+<footer>
+  <div><strong class="gold">NEXORA</strong><br>Technology. Education. Innovation.</div>
+  <div>© <span id="year"></span> NEXORA. All rights reserved.</div>
+</footer>
+
+<script>
+const pages = document.querySelectorAll('.page');
+
+function showPage(id){
+  pages.forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(id==='student') renderCourses();
+  if(id==='admin') renderInquiries();
+}
+
+function getData(key){
+  try{return JSON.parse(localStorage.getItem(key)||'[]')}
+  catch(e){return []}
+}
+function saveData(key,data){
+  localStorage.setItem(key,JSON.stringify(data));
+}
+
+function enroll(course){
+  let courses=getData('nexoraCourses');
+  if(!courses.includes(course)){
+    courses.push(course);
+    saveData('nexoraCourses',courses);
+  }
+  document.getElementById('academyMessage').textContent='Course selection saved: '+course;
+}
+function renderCourses(){
+  let courses=getData('nexoraCourses');
+  document.getElementById('courseList').innerHTML=
+    courses.length?courses.map(c=>'<p class="card">'+escapeHTML(c)+' — Selected</p>').join(''):'No courses enrolled yet.';
+}
+function serviceRequest(service){
+  document.getElementById('service').value=service;
+  showPage('contact');
+}
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+document.getElementById('contactForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  let inquiry={
+    name:document.getElementById('name').value,
+    email:document.getElementById('email').value,
+    service:document.getElementById('service').value,
+    message:document.getElementById('message').value
+  };
+  let data=getData('nexoraInquiries');
+  data.push(inquiry);
+  saveData('nexoraInquiries',data);
+  this.reset();
+  document.getElementById('formMessage').textContent='Your inquiry has been saved in this browser demo.';
+});
+function renderInquiries(){
+  let data=getData('nexoraInquiries');
+  document.getElementById('inquiryList').innerHTML=data.length?
+  data.map(x=>'<div class="card"><strong>'+escapeHTML(x.name)+'</strong><p>'+escapeHTML(x.service)+'</p><p>'+escapeHTML(x.email)+'</p><p>'+escapeHTML(x.message)+'</p></div>').join(''):'No inquiries yet.';
+}
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
